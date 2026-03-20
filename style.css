@@ -1,0 +1,373 @@
+/* Background */
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: linear-gradient(135deg, #000000, #46023d);
+}
+
+/* 🔥 Glass Navbar */
+.glass {
+  background:rgba(16, 16, 16, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); 
+}
+
+.navbar-toggler {
+  border-color: rgb(1, 1, 1);
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+} 
+
+/* Text animation */
+.hero h1 {
+  font-size: 50px;
+
+  opacity: 0;                         /* 🔥 add this */
+  transform: translateY(40px);        /* 🔥 add this */
+
+  animation: fadeUp 1.5s ease forwards;
+  background: linear-gradient(to right,blue,orange);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  opacity: 0;
+  transform: translateY(40px);
+
+  animation: fadeUp 2s ease forwards;
+}
+/* Button hover */
+button:hover {
+  transform: scale(1.1);
+  transition: 0.3s;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+
+
+/* Features Section */
+.features {
+  padding: 100px 20px;
+  height:100vh;
+  text-align: center;
+  color: white;
+}
+
+.features h2 {
+  margin-bottom: 80px;
+  font-size:50px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  color: bisque;
+
+}
+
+/* Cards layout */
+.feature-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Card design */
+.feature-card {
+background:linear-gradient(to right,cyan,blue);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 15px;
+  width: 250px;
+  transition: 0.3s;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* Hover effect */
+.feature-card:hover {
+  transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+
+/* Parent */
+.main-section {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Both sections same place */
+.features,
+.image-section {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* Default features */
+.features {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;
+}
+
+/* Images hidden initially */
+.image-section {
+  z-index: 1;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+/* 🔥 Hover effect */
+.main-section:hover .image-section {
+  opacity: 1;
+  z-index: 3;
+}
+
+.main-section:hover .features {
+  opacity: 0;
+}
+
+/* Image layout */
+.feature-images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  height: 100%;
+}
+
+/* Image style */
+.feature-images img {
+  width: 320px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+
+  /* animation start */
+  transform: translateY(50px);
+  opacity: 0;
+  transition: 0.8s;
+}
+
+/* 🔥 Image appear animation */
+.main-section:hover img {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Delay for smooth effect */
+.feature-images img:nth-child(1) {
+  transition-delay: 0.2s;
+}
+.feature-images img:nth-child(2) {
+  transition-delay: 0.4s;
+}
+.feature-images img:nth-child(3) {
+  transition-delay: 0.6s;
+}
+.image-text {
+  position: absolute;
+  top: 60px;
+  width: 100%;
+  text-align: center;
+  color: white;
+
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: 0.8s;
+}
+
+.main-section:hover .image-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Section */
+.how {
+  height: 100vh;
+  padding: 80px 20px;
+  text-align: center;
+  color:whitesmoke;
+   background: linear-gradient(135deg, #000000, #46023d);
+}
+
+/* Heading */
+.how h2 {
+  font-size: 36px;
+  margin-bottom: 90px;
+}
+
+/* Steps container */
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Step card */
+.step {
+  width: 250px;
+  padding: 30px;
+  border-radius: 20px;
+  background:linear-gradient(to right,blue,orange);
+  backdrop-filter: blur(10px);
+
+  transition: 0.4s;
+  transform: translateY(50px);
+  opacity: 0;
+}
+
+/* 🔥 Circle number */
+.circle {
+  width: 50px;
+  height: 50px;
+  background: cyan;
+  color: black;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  margin: 0 auto 15px;
+}
+
+/* Hover effect */
+.step:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+/* 🔥 Fade animation */
+.how .step {
+  animation: fadeUp 1s ease forwards;
+}
+
+.step:nth-child(1) { animation-delay: 0.2s; }
+.step:nth-child(2) { animation-delay: 0.4s; }
+.step:nth-child(3) { animation-delay: 0.6s; }
+
+/* Keyframes */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .steps {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* CTA container */
+.cta {
+  margin-top: 100px;
+}
+
+/* Button */
+.cta-btn {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+
+  background: linear-gradient(to right, cyan, orange);
+  color: black;
+  cursor: pointer;
+
+  transition: 0.3s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Hover effect */
+.cta-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.cta-btn {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px cyan;
+  }
+  to {
+    box-shadow: 0 0 25px orange;
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-container,
+  .feature-images,
+  .steps {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-images img {
+    width: 90%;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-card,
+  .step {
+    width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-section {
+    height: auto;
+  }
+
+  .features,
+  .image-section {
+    position: static;
+    opacity: 1 !important;
+  }
+}
